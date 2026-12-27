@@ -11,6 +11,33 @@ ELISE is built upon multidisciplinary research efforts of Software-Defined Netwo
 
 The ELISE project comprises two main components: [SDWSN Network OS](https://github.com/fdojurado/contiki-ng) and the SDWSN controller.
 
+## Quick start: replay the paper's evaluation
+
+You can run the trained agent of the paper on your computer, without a testbed, Cooja or Docker. You need Python 3.10.
+
+```bash
+git clone https://github.com/fdojurado/SDWSN-controller.git
+cd SDWSN-controller
+python3.10 -m venv .venv
+source .venv/bin/activate
+pip install .
+python tutorials/reinforcement-learning/elise/replay.py
+```
+
+The submodules are not needed for this. The script prints the slotframe size that the agent chooses for each priority:
+
+| Priority | Agent on the fitted curves | Paper (Sec. VI-D) |
+|---|---|---|
+| Balanced | 18 (17 and 19) | 18 |
+| Delay | 10.5 (10 and 11) | 11 |
+| Power | 34 | 34 |
+| Reliability | 12 (11 and 13) | 12 |
+
+* The agent is the one that ran on the FIT IoT-LAB testbed. The network is replaced by the curves fitted to its measurements (Fig. 6), so the script does not measure power, delay or reliability.
+* The agent often switches between two neighboring sizes, so the first column is an average of the last ten decisions.
+* The agents in `test`, `training` and `long-run` are later ones, trained on other curves. They choose other sizes.
+* Use `--output decisions.csv` to save every decision.
+
 ## SDWSN Controller
 
 The SDWSN controller features the main functionalities described below:

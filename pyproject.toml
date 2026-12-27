@@ -46,6 +46,10 @@ keywords = [
 dependencies = [
     # 'setuptools==64',
     'stable_baselines3[extra]==2.0.0a5',
+    # NumPy 2 does not work with the last PyTorch for Intel Macs
+    'numpy<2',
+    # Newer versions are compiled from source on Intel Macs
+    'opencv-python<4.12',
     'matplotlib',
     'docker',
     # 'gym',
