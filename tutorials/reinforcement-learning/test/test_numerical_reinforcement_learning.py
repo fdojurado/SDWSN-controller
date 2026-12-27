@@ -66,7 +66,8 @@ def evaluation(env, model_path, controller, output_folder, simulation_name):
                 print("Unknow user requirements.")
         while (not done):
             action, _ = model.predict(obs, deterministic=True)
-            obs, reward, done, info = env.step(action)
+            obs, reward, terminated, truncated, info = env.step(action)
+            done = terminated or truncated
             # Get last observations non normalized
             observations = controller.get_state()
             acc_reward += reward
