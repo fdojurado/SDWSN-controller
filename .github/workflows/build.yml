@@ -70,10 +70,10 @@ jobs:
             > /dev/null && \
           sudo apt-get -qq clean
       - name: Setup jdk-17
-        uses: actions/setup-java@main
+        uses: actions/setup-java@v4
         with:
           java-version: 17
-          distribution: "adopt"
+          distribution: "temurin"
       - name: Set up Python
         uses: actions/setup-python@v5
         with:

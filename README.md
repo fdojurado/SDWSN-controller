@@ -36,6 +36,7 @@ The submodules are not needed for this. The script prints the slotframe size tha
 * The agent is the one that ran on the FIT IoT-LAB testbed. The network is replaced by the curves fitted to its measurements (Fig. 6), so the script does not measure power, delay or reliability.
 * The agent often switches between two neighboring sizes, so the first column is an average of the last ten decisions.
 * The agents in `test`, `training` and `long-run` are later ones, trained on other curves. They choose other sizes.
+* Use `--weights 0.6 0.2 0.2` to try your own weights for power, delay and reliability. The agent was only trained with the four sets of the paper.
 * Use `--output decisions.csv` to save every decision.
 
 ## SDWSN Controller

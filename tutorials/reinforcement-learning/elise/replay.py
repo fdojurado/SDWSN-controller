@@ -30,7 +30,7 @@ LAST_ACTIVE_SLOT = 9  # last slot with a cell in the schedule of the testbed
 INITIAL_SIZE = 10
 
 
-def replay():
+def replay(zones=ZONES):
     """Return one dictionary per decision."""
     config = SDWSNControllerConfig.from_json_file(CONFIG_FILE)
     controller = CONTROLLERS[config.controller_type](config)
@@ -43,7 +43,7 @@ def replay():
     controller.current_slotframe_size = INITIAL_SIZE
 
     rows = []
-    for name, weights, _ in ZONES:
+    for name, weights, _ in zones:
         controller.user_requirements = weights
         obs, _ = env.unwrapped._get_obs()
         for _ in range(DECISIONS):
@@ -66,13 +66,22 @@ def replay():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("-o", "--output", help="save every decision in a CSV file")
+    parser.add_argument("-w", "--weights", nargs=3, type=float,
+                        metavar=("POWER", "DELAY", "RELIABILITY"),
+                        help="use your own weights instead of the four of the paper")
     args = parser.parse_args()
 
-    rows = replay()
+    zones = ZONES
+    if args.weights:
+        if min(args.weights) < 0 or abs(sum(args.weights) - 1) > 1e-6:
+            parser.error("the weights must be positive and add up to 1")
+        zones = [("yours", tuple(args.weights), "-")]
+
+    rows = replay(zones)
 
     print("\nSlotframe size chosen by the agent, in slots\n")
     print(f"{'Priority':<13}{'Path':<52}{'Settles at':<12}{'Mean':<7}Paper")
-    for zone, (name, _, paper) in enumerate(ZONES):
+    for zone, (name, _, paper) in enumerate(zones):
         sizes = [r["slotframe_size"] for r in rows[zone * DECISIONS:(zone + 1) * DECISIONS]]
         steady = sizes[-10:]
         settled = next(i for i, s in enumerate(sizes) if s in steady)
